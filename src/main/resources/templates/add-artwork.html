@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Artwork</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<h2>Add New Artwork</h2>
+
+<form th:action="@{/ui/artworks/save}" th:object="${artwork}" method="post">
+    <p>
+        <label for="title">Title:</label><br>
+        <input type="text" id="title" th:field="*{title}" required />
+    </p>
+    <p>
+        <label for="artistId">Artist:</label><br>
+        <input type="text" id="artistId" th:field="*{artistId}" required />
+    </p>
+    <p>
+        <label for="price">Price:</label><br>
+        <input type="number" step="0.01" id="price" th:field="*{price}" required />
+    </p>
+    <p>
+        <label for="status">Status:</label><br>
+        <input type="text" id="status" th:field="*{status}" required />
+    </p>
+    <button type="submit">Save Artwork</button><br>
+    <a th:href="@{/ui/artworks}">Cancel</a>
+</form>
+</body>
+</html>

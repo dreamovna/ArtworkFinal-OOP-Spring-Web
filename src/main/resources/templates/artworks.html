@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Artworks</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<h2>Artwork List</h2>
+<p><a th:href="@{/ui/artworks}">Artworks</a> | <a th:href="@{/ui/requests}">Requests</a></p>
+<p><a th:href="@{/ui/artworks/new}">Add New Artwork</a></p>
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+    <tr><th>ID</th><th>Title</th><th>Artist</th><th>Price</th><th>Status</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="art : ${artworks}">
+        <td th:text="${art.id}">1</td>
+        <td th:text="${art.title}">Title</td>
+        <td th:text="${artistNames[art.artistId]}">Artist</td>
+        <td th:text="${art.price}">100</td>
+        <td th:text="${art.status}">AVAILABLE</td>
+        <td>
+            <a th:href="@{/ui/artworks/edit/{id}(id=${art.id})}">Edit</a>
+            <a th:href="@{/ui/artworks/delete/{id}(id=${art.id})}"
+               onclick="return confirm('Are you sure you want to delete this artwork?')">Delete</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+<p><a th:href="@{/logout}">Logout</a></p>
+</body>
+</html>
