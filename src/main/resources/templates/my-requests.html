@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Requests</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<h2>My Requests</h2>
+<p><a th:href="@{/shop}">Back to shop</a></p>
+<table border="1" cellpadding="8">
+    <tr><th>Artwork</th><th>Date</th><th>Status</th></tr>
+    <tr th:each="r : ${requests}">
+        <td th:text="${artworkTitles[r.artworkId]}">Artwork</td>
+        <td th:text="${#temporals.format(r.createdAt, 'dd.MM.yyyy HH:mm')}">Date</td>
+        <td th:text="${r.status}">NEW</td>
+    </tr>
+</table>
+</body>
+</html>

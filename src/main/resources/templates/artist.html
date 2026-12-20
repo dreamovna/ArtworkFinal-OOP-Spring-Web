@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Artist</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<h2 th:text="${artist.name}">Artist</h2>
+<p>Country: <span th:text="${artist.country}">Country</span></p>
+<h3>Artworks</h3>
+<table border="1" cellpadding="8">
+    <tr><th>Title</th><th>Price</th><th>Status</th></tr>
+    <tr th:each="art : ${artworks}">
+        <td th:text="${art.title}">Title</td>
+        <td th:text="${art.price}">100</td>
+        <td th:text="${art.status}">Available</td>
+    </tr>
+</table>
+<p><a th:href="@{/shop}">Back to shop</a></p>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Shop</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<h2>Available Artworks</h2>
+<p><a th:href="@{/shop/requests}">My requests</a></p>
+<p th:if="${message}" th:text="${message}" style="color:green"></p>
+<p th:if="${error}" th:text="${error}" style="color:orangered"></p>
+<table border="1" cellpadding="8">
+    <tr><th>Title</th><th>Artist</th><th>Price</th><th>Status</th><th></th></tr>
+    <tr th:each="art : ${artworks}">
+        <td th:text="${art.title}">Title</td>
+        <td><a th:href="@{/shop/artists/{id}(id=${art.artistId})}"
+               th:text="${artistNames[art.artistId]}">Artist</a></td>
+        <td th:text="${art.price}">100</td>
+        <td th:text="${art.status}">Available</td>
+        <td>
+            <form th:action="@{/shop/buy/{id}(id=${art.id})}" method="post">
+                <button type="submit">Buy</button>
+            </form>
+        </td>
+    </tr>
+</table>
+<p><a th:href="@{/logout}">Logout</a></p>
+</body>
+</html>

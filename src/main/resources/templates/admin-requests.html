@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Requests</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<h2>All Requests</h2>
+<p><a th:href="@{/ui/artworks}">Artworks</a> | <a th:href="@{/ui/requests}">Requests</a></p>
+<p th:if="${error}" th:text="${error}" style="color:orangered"></p>
+<table border="1" cellpadding="8">
+    <tr><th>ID</th><th>User</th><th>Artwork</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+    <tr th:each="r : ${requests}">
+        <td th:text="${r.id}">1</td>
+        <td th:text="${userNames[r.userId]}">user</td>
+        <td th:text="${artworkTitles[r.artworkId]}">Artwork</td>
+        <td th:text="${#temporals.format(r.createdAt, 'dd.MM.yyyy HH:mm')}">Date</td>
+        <td th:text="${r.status}">NEW</td>
+        <td>
+            <span th:if="${r.status == 'NEW'}">
+                <form th:action="@{/ui/requests/approve/{id}(id=${r.id})}" method="post" style="display:inline">
+                    <button type="submit">Approve</button>
+                </form>
+                <form th:action="@{/ui/requests/reject/{id}(id=${r.id})}" method="post" style="display:inline">
+                    <button type="submit">Reject</button>
+                </form>
+            </span>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
